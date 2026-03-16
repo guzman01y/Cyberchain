@@ -1,0 +1,11 @@
+node_modules/
+.env
+artifacts/
+cache/
+coverage/
+typechain-types/
+frontend/build/
+frontend/node_modules/
+backend/node_modules/
+*.log
+.DS_Store

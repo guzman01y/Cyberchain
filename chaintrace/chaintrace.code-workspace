@@ -1,0 +1,98 @@
+{
+  "folders": [
+    { "name": "ChainTrace Root",  "path": "." },
+    { "name": "Frontend (React)", "path": "./frontend" },
+    { "name": "Backend (Node)",   "path": "./backend" }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "solidity.compileUsingRemoteVersion": "v0.8.20",
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/artifacts": false,
+      "**/cache": true
+    },
+    "terminal.integrated.env.windows": {
+      "NODE_ENV": "development"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "juanblanco.solidity",
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "NomicFoundation.hardhat-solidity"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Backend (Node.js)",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder}/backend/src/index.js",
+        "envFile": "${workspaceFolder}/backend/.env",
+        "console": "integratedTerminal"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "1. Install All",
+        "type": "shell",
+        "command": "npm install && cd frontend && npm install && cd ../backend && npm install",
+        "group": "build",
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "2. Compile Contracts",
+        "type": "shell",
+        "command": "npx hardhat compile",
+        "group": "build",
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "3. Run Tests",
+        "type": "shell",
+        "command": "npx hardhat test",
+        "group": "test",
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "4. Start Hardhat Node",
+        "type": "shell",
+        "command": "npx hardhat node",
+        "group": "none",
+        "isBackground": true,
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "5. Deploy Contracts",
+        "type": "shell",
+        "command": "npx hardhat run scripts/deploy.js --network localhost",
+        "group": "none",
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "6. Start Backend",
+        "type": "shell",
+        "command": "cd backend && npm run dev",
+        "group": "none",
+        "isBackground": true,
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "7. Start Frontend",
+        "type": "shell",
+        "command": "cd frontend && npm start",
+        "group": "none",
+        "isBackground": true,
+        "presentation": { "reveal": "always", "panel": "new" }
+      }
+    ]
+  }
+}
